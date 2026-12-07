@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Auth Portal — Sign in</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <aside class="intro">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span> Auth Portal</a>
+      <div class="intro-content"><p class="eyebrow">YOUR SPACE, SIMPLIFIED</p><h1>A fresh start.<br>Every time.</h1><p>One place to sign in, create your account, and get started.</p></div>
+      <p class="footnote">ACCOUNT PORTAL <span>01 / 01</span></p>
+    </aside>
+    <section class="workspace" aria-label="Account access">
+      <div class="panel">
+        <nav class="tabs" aria-label="Account pages"><a id="login-tab" href="#login">Sign in</a><a id="register-tab" href="#register">Register</a></nav>
+        <section id="login" class="view" aria-labelledby="login-heading">
+          <h2 id="login-heading">Welcome back.</h2><p class="subtitle">Enter your details to access your account.</p>
+          <form id="login-form">
+            <label for="login-email">Email address</label><input id="login-email" type="email" autocomplete="username" placeholder="you@example.com" required>
+            <label for="login-password">Password</label><div class="password"><input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button type="button" class="reveal" data-target="login-password" aria-label="Show password" aria-pressed="false">Show</button></div>
+            <button class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            <p class="notice" role="status" aria-live="polite"></p>
+          </form>
+          <p class="switch">New here? <a href="#register">Create an account</a></p>
+        </section>
+        <section id="register" class="view" aria-labelledby="register-heading" hidden>
+          <h2 id="register-heading">Create an account.</h2><p class="subtitle">Start with a few basic details.</p>
+          <form id="register-form">
+            <label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your name" required maxlength="100">
+            <label for="register-email">Email address</label><input id="register-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <label for="register-password">Password</label><div class="password"><input id="register-password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" aria-describedby="password-hint"><button type="button" class="reveal" data-target="register-password" aria-label="Show password" aria-pressed="false">Show</button></div><small id="password-hint">Use at least 8 characters.</small>
+            <label for="confirm">Confirm password</label><div class="password"><input id="confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="Repeat your password"><button type="button" class="reveal" data-target="confirm" aria-label="Show password" aria-pressed="false">Show</button></div>
+            <button class="primary" type="submit">Create account <span aria-hidden="true">→</span></button><p class="notice" role="status" aria-live="polite"></p>
+          </form>
+          <p class="switch">Already registered? <a href="#login">Sign in</a></p>
+        </section>
+        <p class="demo"><span aria-hidden="true">◉</span> UI preview · Authentication service not connected</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
