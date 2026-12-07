@@ -1,20 +1,11 @@
 # Auth Portal
 
-A responsive, dependency-free login and registration UI built with HTML, CSS and JavaScript.
+Responsive email/password authentication powered by Supabase Auth. The browser uses only the public publishable key. No service role key is included. Sign in, register, email confirmation, session restoration and sign out are implemented. The account view validates the user with Supabase; future private data must be protected server-side with RLS.
 
-## Run locally
+## Required configuration
 
-Open `index.html` in a browser, or serve the directory with `python -m http.server 8000` and visit `http://localhost:8000`.
+In Supabase Authentication → URL Configuration, set Site URL and add a Redirect URL of https://auth-portal-beryl.vercel.app/ . Keep email confirmation enabled. Configure custom SMTP for registrations outside the project team; the default Supabase email service is restricted. Do not commit SMTP credentials.
 
-- Sign in: `index.html#login`
-- Register: `index.html#register`
+## Run
 
-Includes email validation, minimum registration password length, password confirmation, password visibility controls and mobile layouts.
-
-## Authentication status
-
-This is a frontend prototype. It does not create accounts, authenticate users, send credentials or persist passwords. Form submission only validates inputs. Connect a real authentication provider (for example, Supabase Auth) before using this in production. Add server-side authorization to all protected resources. Never commit private API keys or passwords.
-
-## Hosting
-
-The static files can be deployed to a static host such as Vercel without a build step. A repository can be initialized with `git init -b main`, then `git add .` and `git commit -m "Create login and registration pages"`.
+Serve the files over HTTP with `python -m http.server 8000` or deploy as static files on Vercel. The email confirmation redirect uses the deployed site. The browser loads the pinned Supabase JavaScript SDK from jsDelivr.
